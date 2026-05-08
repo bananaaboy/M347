@@ -1,13 +1,15 @@
 services:
-  git-app:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  api:
     build: .
-    container_name: m347-project-container
-    tty: true
-    stdin_open: true
     ports:
       - "8000:5000"
-    volumes:
-      - repo_data:/app
-
+    depends_on:
+      - db
 volumes:
-  repo_data:
+  postgres_data:
