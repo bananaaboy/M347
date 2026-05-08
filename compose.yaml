@@ -1,0 +1,13 @@
+services:
+  git-app:
+    build: .
+    container_name: m347-project-container
+    tty: true
+    stdin_open: true
+    ports:
+      - "8000:5000"
+    volumes:
+      - repo_data:/app
+
+volumes:
+  repo_data:
